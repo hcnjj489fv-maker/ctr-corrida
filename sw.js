@@ -1,7 +1,7 @@
 // CTR Corrida – funciona sem internet. Troque a versão ao publicar mudanças.
-const CACHE = 'treino78-v3';
+const CACHE = 'treino78-v4';
 const FILES = ['./', './index.html', './manifest.json', './logo-h.png', './icon.png', './selo.png',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
+  './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
