@@ -280,8 +280,8 @@ const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const addD=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return ymd(d)};
 const today=()=>ymd(new Date());
 const DOW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-const FOCO=['Adaptação','Adaptação','Base + primeiros tiros','Recuperação (semana leve)','Base + teste de 5 km','Ritmo de prova','Construção','Pico de volume','Polimento + PROVA'];
-const COL={Fartlek:'#8b5cf6',Tiro:'#d23b30',Ritmo:'#e4572e',Rodagem:'#2f9e5b',Longão:'#2e62c9',Teste:'#c99a12',Prova:'#c2185b',Descanso:'#8a8b90'};
+const FOCO=['Rodagem, ritmado e longão','Rodagem e longão','Rampas','Ritmado de 3 km','Base + teste de 5 km','Ritmo de prova','Construção','Pico de volume','Polimento + PROVA'];
+const COL={Fartlek:'#8b5cf6',Tiro:'#d23b30',Ritmo:'#e4572e',Rampa:'#8b5cf6',Rodagem:'#2f9e5b',Longão:'#2e62c9',Teste:'#c99a12',Prova:'#c2185b',Descanso:'#8a8b90'};
 const GYMDEF={A:'Peito e tríceps',B:'Quadríceps + ombro',C:'Costas e bíceps',D:'Posterior e glúteo + ombro'};
 const K_P='treino78-perfil',K_L='treino78-logs';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
@@ -302,19 +302,19 @@ function paces(){const p5=sec(P.t5)/5,d=P.dist;const pr=p5*(0.975+0.06*Math.log(
   return {p5,leve:[p5*1.17,p5*1.29],mod:[p5*1.055,p5*1.13],prova:[pr-p5*.012,pr+p5*.012],t1k:[p5*.94,p5*.955],t400:[p5*.91,p5*.94],provaMid:pr}}
 
 // plano específico do Emanoel (04/01 a 07/03/2027)
+// semanas 1–4: planilha P_RABELO (km estimado pelo pace/tempo)
 const R={
-'2027-01-05':['Fartlek',"5' caminhada rápida + 6× (1' moderado / 2' bem leve ou caminhando) + 5' leve",3.5,'6'],
-'2027-01-07':['Rodagem',"25' contínuos bem leves. Pode caminhar 1' a cada 5' se precisar",3.3,'4–5'],
-'2027-01-10':['Longão','4 km bem leves, sem olhar o pace',4,'4–5'],
-'2027-01-12':['Fartlek',"5' aquecimento + 8× (1' moderado / 1'30 leve) + 5' desaquecimento",4,'6–7'],
-'2027-01-14':['Rodagem',"30' rodagem leve",4,'4–5'],
-'2027-01-17':['Longão','5 km leves',5,'4–5'],
-'2027-01-19':['Tiro',"10' aquecimento + 6× 400 m a ~5:55/km, 2' caminhando entre eles + 10' desaquecimento",4.5,'7–8'],
-'2027-01-21':['Rodagem',"30' leve + educativos no final (skipping, anfersen)",4,'4–5'],
-'2027-01-24':['Longão','5,5 km leves',5.5,'4–5'],
-'2027-01-26':['Fartlek',"5' leve + 6× (1' moderado / 1' leve) + 5' leve",3.5,'6'],
-'2027-01-28':['Rodagem',"25' regenerativo",3.3,'4'],
-'2027-01-31':['Longão','4,5 km leves',4.5,'4–5'],
+'2027-01-04':['Rodagem',"35' de rodagem a 7:20/km",4.8,'4–5'],
+'2027-01-07':['Ritmo',"Ritmado: 2 km a 7:20 + 1 km a 6:20 + 1 km a 7:20",4,'6–7'],
+'2027-01-10':['Longão',"60' a 7:30/km",8,'4–5'],
+'2027-01-14':['Rodagem',"35' de rodagem a 7:20/km",4.8,'4–5'],
+'2027-01-17':['Longão',"60' a 7:30/km",8,'4–5'],
+'2027-01-19':['Rodagem',"35' de rodagem a 7:20/km",4.8,'4–5'],
+'2027-01-21':['Rampa',"10' de aquecimento + 6× 100 m de rampa + 8' de volta à calma",3.5,'7–8'],
+'2027-01-24':['Longão',"60' a 7:25/km",8.1,'4–5'],
+'2027-01-26':['Rodagem',"33' de rodagem a 7:20/km",4.5,'4–5'],
+'2027-01-28':['Ritmo',"Ritmado: 10' de aquecimento + 3 km a 7:00/km + 8' de volta à calma",5.3,'6–7'],
+'2027-01-31':['Longão',"60' a 7:25/km",8.1,'4–5'],
 '2027-02-02':['Tiro',"10' aquecimento + 5× 800 m a ~6:05/km, 2' caminhando + 10' desaquecimento",6,'7'],
 '2027-02-04':['Rodagem',"35' rodagem leve",4.5,'4–5'],
 '2027-02-07':['Teste',"10' aquecimento + 5 km no melhor ritmo que você sustenta. Compare com os 32:00",6.3,'8–9'],
@@ -330,12 +330,12 @@ const R={
 '2027-03-02':['Tiro',"10' aquecimento + 4× 400 m em ritmo de prova, 2' entre eles + 10' desaquecimento",4,'7'],
 '2027-03-04':['Rodagem',"20' bem leves + 3× 20″ acelerações",2.8,'4'],
 '2027-03-07':['Prova','PROVA 7,8 km: km 1–2 a ~6:30, km 3–6 a ~6:20, final com o que sobrar',7.8,'8–9']};
-const GYM={1:'A – Peito e tríceps + prevenção',2:'B – Quadríceps + ombro (depois da corrida)',3:'C – Costas e bíceps',4:'Prevenção joelho/quadril (15 min)',5:'D – Posterior e glúteo + ombro'};
+const GYM={1:'A – Peito e tríceps + prevenção',2:'B – Quadríceps + ombro',3:'C – Costas e bíceps',4:'Prevenção joelho/quadril (15 min)',5:'D – Posterior e glúteo + ombro'};
 const GYMX={'2027-01-05':'B leve – priorize isometria, sem extensora pesada','2027-01-12':'B leve – priorize isometria, sem extensora pesada','2027-02-05':'D leve (teste no domingo)','2027-03-02':'B leve (50% da carga) + ombro','2027-03-04':'Só mobilidade','2027-03-05':'Sem treino D – semana de prova'};
 function build(){
   PLAN=[];byK={};RACE=P.data;START=addD(RACE,-62);
   for(let i=0;i<63;i++){const k=addD(START,i),w=Math.floor(i/7)+1,dw=pd(k).getDay(),r=R[k];
-    const p={k,w,dw,tipo:r?r[0]:(dw===6?'Descanso':null),desc:r?r[1]:(dw===6?(k==='2027-03-06'?'Descanso. Separe o kit, hidrate e durma cedo':'Descanso total ou caminhada leve'):null),km:r?r[2]:0,pse:r?r[3]:null,gym:GYMX[k]||GYM[dw]||null};
+    const p={k,w,dw,tipo:r?r[0]:(dw===6?'Descanso':null),desc:r?r[1]:(dw===6?(k==='2027-03-06'?'Descanso. Separe o kit, hidrate e durma cedo':'Descanso total ou caminhada leve'):null),km:r?r[2]:0,pse:r?r[3]:null,gym:(GYMX[k]||GYM[dw]||null)&&(GYMX[k]||GYM[dw])+(r&&dw===2?' (depois da corrida)':'')};
     PLAN.push(p);byK[k]=p;}
   RUNDAYS=PLAN.filter(p=>p.km>0);TOTKM=RUNDAYS.reduce((a,p)=>a+p.km,0);
 }
@@ -428,7 +428,7 @@ function line(sel,pts,series,o){const box=$(sel);if(!box)return;
 }
 
 function guia(){const Z=paces();
-  $('#v-guia').innerHTML=`<div class="sec" style="margin-top:8px"><h2>Seus ritmos</h2><p class="muted">Base: 5 km em 32:00. Depois do teste de 07/02: abaixo de 31:00, mire 6:10–6:15/km na prova; perto de 32:00, mantenha 6:20–6:25/km.</p>
+  $('#v-guia').innerHTML=`<div class="sec" style="margin-top:8px"><h2>Seus ritmos</h2><p class="muted">De 04/01 a 31/01, siga o pace escrito em cada treino. Base: 5 km em 32:00. Depois do teste de 07/02: abaixo de 31:00, mire 6:10–6:15/km na prova; perto de 32:00, mantenha 6:20–6:25/km.</p>
   <div class="panel"><table class="gtable stack"><thead><tr><th>Zona</th><th>Pace</th><th>PSE</th><th>Sensação</th></tr></thead><tbody>
   <tr><td>Leve (rodagem, longão)</td><td class="nowrap">${rng(...Z.leve)}</td><td>4–5</td><td>Conversa em frases inteiras</td></tr>
   <tr><td>Moderado (fartlek)</td><td class="nowrap">${rng(...Z.mod)}</td><td>6</td><td>Só frases curtas</td></tr>

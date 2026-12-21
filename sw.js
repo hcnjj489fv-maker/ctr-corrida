@@ -1,5 +1,5 @@
 // CTR Corrida – funciona sem internet. Troque a versão ao publicar mudanças.
-const CACHE = 'treino78-v4';
+const CACHE = 'treino78-v5';
 const FILES = ['./', './index.html', './manifest.json', './logo-h.png', './icon.png', './selo.png',
   './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png'];
 
